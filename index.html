@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mading & Jurnalistik Spatlas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --accent-color: #FF3434;
+            --accent-gradient: linear-gradient(135deg, #FF3434 0%, #FF6B6B 100%);
+            --secondary-accent: #3a86ff;
+            --text-color: #FFFFFF;
+            --secondary-text: #b0b0b0;
+            --card-bg: rgba(30, 30, 30, 0.6);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 52, 52, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 101;
+        }
+        
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 52, 52, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--secondary-text);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            background: var(--accent-gradient);
+            color: var(--text-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 52, 52, 0.3);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 52, 52, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: var(--text-color);
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 52, 52, 0.1);
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .float-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .float-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .float-3 {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        /* Articles Section */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 52, 52, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-text);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 52, 52, 0.3);
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .article-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 52, 52, 0.3);
+        }
+        
+        .article-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .article-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .article-card:hover .article-img img {
+            transform: scale(1.1);
+        }
+        
+        .article-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        .article-content h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--secondary-text);
+            font-size: 0.85rem;
+        }
+        
+        .article-content p {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .read-more {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover {
+            color: #ff6b6b;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            padding: 10px 16px;
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+        }
+        
+        /* Popular Articles Carousel */
+        .popular-articles {
+            margin: 80px 0;
+        }
+        
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 400px;
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+            height: 100%;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carousel-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+        
+        .carousel-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+        }
+        
+        .carousel-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background: var(--accent-color);
+        }
+        
+        /* Members Section */
+        .members-section {
+            margin: 80px 0;
+        }
+        
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .member-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--card-border);
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 52, 52, 0.3);
+        }
+        
+        .member-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+            position: relative;
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .member-role {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .member-bio {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Join Section */
+        .join-section {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .join-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            z-index: -1;
+        }
+        
+        .join-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .join-section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--secondary-text);
+            font-size: 1.1rem;
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-content h3 {
+            margin: 30px 0 15px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .about-content p {
+            margin-bottom: 15px;
+            color: var(--secondary-text);
+            line-height: 1.8;
+        }
+        
+        .about-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            color: var(--secondary-text);
+        }
+        
+        .about-content li {
+            margin-bottom: 8px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 80px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--accent-color);
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 52, 52, 0.3);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .footer-column p {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-media {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-media a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+        
+        .social-media a:hover {
+            background: var(--accent-gradient);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: var(--bg-color);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            position: relative;
+            border: 1px solid var(--card-border);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--secondary-text);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.5s ease;
+                z-index: 100;
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .hamburger.active div:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .carousel {
+                height: 300px;
+            }
+            
+            .carousel-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .join-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-newspaper"></i>MADING JURNALISTIK</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#articles">Artikel</a></li>
+                    <li><a href="#popular">Populer</a></li>
+                    <li><a href="#members">Member</a></li>
+                    <li><a href="#join">Gabung Tim</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                </ul>
+                <div class="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-element float-1"></div>
+        <div class="floating-element float-2"></div>
+        <div class="floating-element float-3"></div>
+        
+        <div class="hero-content">
+            <h1>Mading & Jurnalistik Spatlas</h1>
+            <p>Portal kreativitas siswa untuk berbagi ide, cerita, dan informasi melalui tulisan dan karya jurnalistik.</p>
+            <div class="cta-buttons">
+                <a href="#articles" class="btn"><i class="fas fa-book-open"></i>Lihat Artikel</a>
+                <a href="#join" class="btn btn-outline"><i class="fas fa-users"></i>Gabung Tim Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="container" id="articles">
+        <h2 class="section-title">Artikel Terbaru</h2>
+        
+        <div class="search-bar">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Cari artikel...">
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="event">Event</button>
+            <button class="filter-btn" data-filter="berita">Berita</button>
+            <button class="filter-btn" data-filter="cerpen">Cerpen</button>
+            <button class="filter-btn" data-filter="mimbar">Mimbar</button>
+            <button class="filter-btn" data-filter="wawancara">Wawancara</button>
+        </div>
+        
+        <div class="articles-grid">
+            <!-- Artikel 1 -->
+            <div class="article-card" data-category="event">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/ff3434/white?text=Gebyar+Literasi" alt="Event Gebyar Literasi">
+                    <div class="article-category">Event</div>
+                </div>
+                <div class="article-content">
+                    <h3>Event Gebyar literasi: Kolaborasi Sekolah dan Bank Indonesia dalam satu hari meriah!</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Hamzah Hasyimi</span>
+                        <span><i class="far fa-calendar"></i> 5 Mei 2025</span>
+                    </div>
+                    <p>Acara Gebyar Literasi dimulai pukul 07.15 dengan upacara pembukaan oleh anggota Paskibraka, dilanjutkan formasi CBP (Cinta Baca dan Prestasi) sebagai simbol semangat literasi. Setelah istirahat singkat disertai penayangan karya lomba, MC membuka acara resmi dan sambutan diberikan oleh Ketua Tim Literasi, Kepala Sekolah, serta perwakilan BI yang menekankan kolaborasi literasi dan keuangan.</p>
+                    <a href="#" class="read-more" data-article="1">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Artikel 2 -->
+            <div class="article-card" data-category="berita">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/3a86ff/white?text=Classmeet+2025" alt="Classmeet 2025">
+                    <div class="article-category">Berita</div>
+                </div>
+                <div class="article-content">
+                    <h3>SMPN 14 Balikpapan Siap Gelar Event Classmeet 2025</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Hamzah Hasyimi</span>
+                        <span><i class="far fa-calendar"></i> 25 Mei 2025</span>
+                    </div>
+                    <p>SMP Negeri 14 Balikpapan siap menyelenggarakan Classmeet 2025 pada awal Desember dengan rangkaian lomba seru seperti futsal, sedotan monyong, dan nyanyi berantai. Turnamen futsal antar kelas VII-IX akan digelar di lapangan baru dengan sistem gugur dan hadiah menarik.</p>
+                    <a href="#" class="read-more" data-article="2">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Artikel 3 -->
+            <div class="article-card" data-category="event">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/ff3434/white?text=PENSI+X+AGUSTUSAN" alt="PENSI X AGUSTUSAN">
+                    <div class="article-category">Event</div>
+                </div>
+                <div class="article-content">
+                    <h3>🎉 PENSI X AGUSTUSAN SPATLAS 2025: Rangkaian Acara Spektakuler yang Berhasil Memukau! 🎉</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Hamzah Hasyimi</span>
+                        <span><i class="far fa-calendar"></i> Agustus 2025</span>
+                    </div>
+                    <p>Agustus 2025 menjadi bulan penuh warna bagi keluarga besar Spatlas melalui rangkaian Pentas Seni (Pensi) dan Perayaan HUT RI ke-80. Acara kolaboratif ini dipimpin oleh Bu Tyas dan Bu Siti dengan dukungan lebih dari 100 panitia, menghadirkan momen yang meriah sekaligus berkesan.</p>
+                    <a href="#" class="read-more" data-article="3">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Artikel 4 -->
+            <div class="article-card" data-category="berita">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/3a86ff/white?text=Website+Beta" alt="Website Beta">
+                    <div class="article-category">Berita</div>
+                </div>
+                <div class="article-content">
+                    <h3>Versi Beta dari Website Mading & Jurnalistik sudah diluncurkan!!</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Tim teknis</span>
+                        <span><i class="far fa-calendar"></i> 1 Sept 2025</span>
+                    </div>
+                    <p>Setelah melalui hampir dua bulan proses pengembangan, disertai berbagai rapat dan perbaikan teknis, akhirnya website ekskul Mading Jurnalistik Spatlas resmi memasuki tahap Beta Version. Langkah ini menjadi awal baru untuk menghadirkan ruang digital yang lebih kreatif, informatif, dan bermanfaat bagi seluruh warga sekolah.</p>
+                    <a href="#" class="read-more" data-article="4">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+                        <!-- Artikel 5 -->
+            <div class="article-card" data-category="mimbar">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/36b9ff/white?text=Mimbar+Literasi" alt="Mimbar Literasi">
+                    <div class="article-category">Mimbar</div>
+                </div>
+                <div class="article-content">
+                    <h3>Mimbar Literasi: Ekspresi, Semangat, dan Cerita dari Kelas 7H</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Rakha Pratama</span>
+                        <span><i class="far fa-calendar"></i> 23 Mei 2025</span>
+                    </div>
+                    <p>Pada Jumat, 23 Mei, SMP Negeri 14 Balikpapan kembali menghadirkan suasana penuh semangat dalam kegiatan Mimbar Literasi yang sudah menjadi agenda rutin setiap pekan. Kali ini, giliran siswa-siswi kelas 7H yang tampil memukau dan memamerkan kreativitas mereka melalui dua pertunjukan utama: drama dan tari.</p>
+                    <a href="#" class="read-more" data-article="5">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Artikel 6 -->
+            <div class="article-card" data-category="cerpen">
+                <div class="article-img">
+                    <img src="https://placehold.co/600x400/ff6b6b/white?text=Digital+Detox" alt="Digital Detox">
+                    <div class="article-category">Cerpen</div>
+                </div>
+                <div class="article-content">
+                    <h3>Digital Detox: Perlukah bagi Pelajar?</h3>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Rakha Prtma</span>
+                        <span><i class="far fa-calendar"></i> 5 Mei 2025</span>
+                    </div>
+                    <p>Menjelajahi manfaat mengurangi waktu layar untuk produktivitas belajar. Sebuah cerita pendek tentang perjuangan seorang pelajar menemukan keseimbangan antara dunia digital dan kehidupan nyata.</p>
+                    <a href="#" class="read-more" data-article="6">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+        </div>
+    </section>
+
+    <!-- Popular Articles Section -->
+    <section class="popular-articles container" id="popular">
+        <h2 class="section-title">Artikel Populer</h2>
+        
+        <div class="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item">
+                    <img src="https://placehold.co/1200x600/ff3434/white?text=Artikel+Populer+1" alt="Artikel Populer 1">
+                    <div class="carousel-content">
+                        <h3>Event Gebyar Literasi Sukses Digelar</h3>
+                        <p>Kolaborasi antara sekolah dan Bank Indonesia berhasil menciptakan acara yang meriah dan edukatif.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://placehold.co/1200x600/3a86ff/white?text=Artikel+Populer+2" alt="Artikel Populer 2">
+                    <div class="carousel-content">
+                        <h3>Classmeet 2025: Ajang Kompetisi dan Kebersamaan</h3>
+                        <p>Berbagai lomba seru akan digelar untuk mempererat hubungan antar siswa.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://placehold.co/1200x600/36b9ff/white?text=Artikel+Populer+3" alt="Artikel Populer 3">
+                    <div class="carousel-content">
+                        <h3>Website Mading Jurnalistik Resmi Diluncurkan</h3>
+                        <p>Setelah melalui proses pengembangan, website resmi Mading Jurnalistik akhirnya diluncurkan.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section class="members-section container" id="members">
+        <h2 class="section-title">Anggota Tim</h2>
+        
+        <div class="members-grid">
+            <!-- Member 1 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/ff3434/white?text=HH" alt="Hamzah Hasyimi">
+                </div>
+                <h3>Hamzah Hasyimi</h3>
+                <div class="member-role">Ketua Tim</div>
+                <p class="member-bio">Memimpin tim Mading dengan penuh tanggung jawab dan visi yang jelas.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <!-- Member 2 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/3a86ff/white?text=MR" alt="Muhammad Rakha">
+                </div>
+                <h3>Muhammad Rakha</h3>
+                <div class="member-role">Jurnalistik</div>
+                <p class="member-bio">Mendokumentasikan kegiatan di sekolah dengan ketelitian tinggi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <!-- Member 3 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/36b9ff/white?text=JS" alt="Jemima Sthepanie">
+                </div>
+                <h3>Jemima Sthepanie</h3>
+                <div class="member-role">Tim Mading</div>
+                <p class="member-bio">Membuat mading kreatif untuk dipajang di sekolah.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <!-- Member 4 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/ff6b6b/white?text=LV" alt="Lionel Valent">
+                </div>
+                <h3>Lionel Valent</h3>
+                <div class="member-role">Jurnalistik</div>
+                <p class="member-bio">Mendokumentasikan kegiatan di sekolah dengan sudut pandang unik.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <!-- Member 5 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/3a86ff/white?text=AL" alt="Akeila Lanoverian">
+                </div>
+                <h3>Akeila Lanoverian</h3>
+                <div class="member-role">Tim Mading</div>
+                <p class="member-bio">Membuat mading kreatif dengan desain yang menarik.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- Member 6 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/36b9ff/white?text=MA" alt="Marcha Angelina">
+                </div>
+                <h3>Marcha Angelina</h3>
+                <div class="member-role">Tim Mading</div>
+                <p class="member-bio">Membuat mading dengan konten yang informatif dan menarik.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        
+                     <!-- Member 6 -->
+            <div class="member-card">
+                <div class="member-img">
+                    <img src="https://placehold.co/120x120/36b9ff/white?text=MA" alt="Marcha Angelina">
+                </div>
+                <h3>Marcha Angelina</h3>
+                <div class="member-role">Tim Mading</div>
+                <p class="member-bio">Membuat mading dengan konten yang informatif dan menarik.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials container">
+        <h2 class="section-title">Testimoni</h2>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Jadi, Jurnalistik merupakan salah satu kegiatan yang amat teramat bermanfaat menurut saya. karena jurnalistik bisa menjadi wadah untuk kita meningkatkan keterampilan literasi yang tentunya sangat berguna di masa modern ini. selain itu, Jurnalistik mengajarkan kita bagaimana cara nya agar kita bisa menjadi orang yang lebih kreatif dan adaptif"</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/ff3434/white?text=S" alt="Student">
+                    <div class="author-info">
+                        <h4>Immanuel</h4>
+                        <p>Pengunjung Website</p>
+                    </div>
+                </div>
+            </div>
+                        <div class="testimonial-card">
+                <p class="testimonial-text">"Melalui Mading Jurnalistik, aku bisa menyalurkan ide dan kreativitas. Ekskul ini memberi banyak manfaat, terutama dalam melatih keterampilan menulis dan kerja sama tim.</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/3a86ff/white?text=G" alt="Teacher">
+                    <div class="author-info">
+                        <h4>Fathir</h4>
+                        <p>Pengunjung Website</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Mading SPATLAS telah menjadi tempatku belajar bahwa sebuah karya visual mampu memberi nyawa pada tulisan. Pengalaman yang mengajarkan arti pentingnya kerja sama"</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/36b9ff/white?text=R" alt="Reader">
+                    <div class="author-info">
+                        <h4>Shakira</h4>
+                        <p>Anggota Mading</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join-section" id="join">
+        <h2>Punya ide keren dan suka nulis? Gabung yuk!</h2>
+        <p>Kami mencari siswa-siswi kreatif yang ingin mengembangkan bakat menulis, fotografi, dan jurnalistik. Bersama kita bisa membuat media siswa yang berkualitas!</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc5dtYpJXQX-op8h3jOwDFfQ8Yd1DFDE7OQVcnQqz77xZLUyQ/viewform" class="btn" target="_blank"><i class="fas fa-form"></i>Isi Formulir Pendaftaran</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section container" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        
+        <div class="about-content">
+            <p>Halo teman-teman Spatlas! 
+Buat kamu yang suka nulis, bikin artikel, foto-foto, atau punya ide kreatif, Ekskul Mading & Jurnalistik pas banget buat jadi tempat kamu menyalurkan bakat. Di sini, kita belajar bareng tentang dunia tulis-menulis, fotografi, dan cara bikin media sekolah yang keren.</p>
+            
+            <h3>Visi</h3>
+            <p>Menjadi media siswa yang inspiratif, informatif, dan kreatif.</p>
+            
+            <h3>Misi</h3>
+            <ul>
+                <li>Bikin konten yang seru, mendidik, dan bermanfaat.</li>
+                <li>Melatih anggota dalam keterampilan jurnalistik dasar</li>
+                <li>Menjadi jembatan komunikasi antara siswa, guru, dan pihak sekolah</li>
+                <li>Mengembangkan kreativitas melalui berbagai bentuk karya Mading</li>
+            </ul>
+            
+            <h3>Kegiatan</h3>
+            <p>Di ekstrakurikuler Mading dan Jurnalistik, kami secara rutin selalu mengadakan pertemuan pada dua hari yang sudah ditetapkan, yaitu setiap hari Rabu dan setiap hari Jum'at. Pertemuan tersebut sudah menjadi agenda tetap yang tidak pernah kami lewatkan, karena memang memiliki peran yang sangat penting dalam jalannya kegiatan.</p>
+            
+            <p>Di setiap pertemuan yang berlangsung, kami senantiasa membahas berbagai hal yang sifatnya penting, khususnya yang berkaitan langsung dengan karya, tulisan, ide, maupun segala sesuatu yang ada hubungannya dengan kegiatan mading dan dunia jurnalistik. Melalui pertemuan ini, seluruh anggota dapat saling menyampaikan pendapat, berbagi gagasan, sekaligus menyusun rencana agar karya yang dihasilkan dapat terus berkembang.</p>
+            
+            <p>Dengan adanya pertemuan rutin di hari Rabu dan Jum'at tersebut, semua hal penting yang berhubungan dengan karya dan kegiatan kami bisa terorganisasi dengan baik serta lebih mudah diarahkan bersama.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MADING & JURNALISTIK</div>
+                    <p>Portal kreativitas siswa untuk berbagi ide, cerita, dan informasi melalui tulisan dan karya jurnalistik.</p>
+                    <div class="social-media">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i>Beranda</a></li>
+                        <li><a href="#articles"><i class="fas fa-chevron-right"></i>Artikel</a></li>
+                        <li><a href="#popular"><i class="fas fa-chevron-right"></i>Populer</a></li>
+                        <li><a href="#members"><i class="fas fa-chevron-right"></i>Member</a></li>
+                        <li><a href="#join"><i class="fas fa-chevron-right"></i>Gabung Tim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kategori Artikel</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Event</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Berita</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Cerpen</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Mimbar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Wawancara</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> SMP Negeri 14 Balikpapan, Kalimantan Timur</p>
+                    <p><i class="fas fa-envelope"></i> mading.jurnalistik23@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Rabu & Jumat, 15:00 - 17:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Made By Mading Jurnalistik Spatlas & Hari Senin App</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Article Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="modal-article-content">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const body = document.body;
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            body.classList.toggle('no-scroll');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                body.classList.remove('no-scroll');
+            });
+        });
+        
+        // Filter articles
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const articleCards = document.querySelectorAll('.article-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                articleCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (category === filterValue) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        
+        searchInput.addEventListener('input', () => {
+            const searchValue = searchInput.value.toLowerCase();
+            
+            articleCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const content = card.querySelector('p').textContent.toLowerCase();
+                const author = card.querySelector('.article-meta').textContent.toLowerCase();
+                
+                if (title.includes(searchValue) || content.includes(searchValue) || author.includes(searchValue)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+              // Carousel functionality
+        const carousel = document.querySelector('.carousel-inner');
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+        let currentIndex = 0;
+        
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+        
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % carouselItems.length;
+            updateCarousel();
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+            updateCarousel();
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % carouselItems.length;
+            updateCarousel();
+        }, 5000);
+        
+        // Modal functionality
+        const modal = document.getElementById('articleModal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalContent = document.getElementById('modal-article-content');
+        const readMoreLinks = document.querySelectorAll('.read-more');
+        
+        // Sample article data (in a real application, this would come from a database)
+        const articles = {
+            1: {
+                title: "Event Gebyar literasi: Kolaborasi Sekolah dan Bank Indonesia dalam satu hari meriah!",
+                author: "Hamzah Hasyimi",
+                date: "5 Mei 2025",
+                category: "Event",
+                image: "https://placehold.co/800x400/ff3434/white?text=Gebyar+Literasi",
+                content: `
+                    <h2>Event Gebyar literasi: Kolaborasi Sekolah dan Bank Indonesia dalam satu hari meriah!</h2>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Hamzah Hasyimi</span>
+                        <span><i class="far fa-calendar"></i> 5 Mei 2025</span>
+                        <span><i class="far fa-folder"></i> Event</span>
+                    </div>
+                    <img src="https://placehold.co/800x400/ff3434/white?text=Gebyar+Literasi" alt="Gebyar Literasi" style="width: 100%; border-radius: 8px; margin: 20px 0;">
+                    <p>Acara Gebyar Literasi dimulai pukul 07.15 dengan upacara pembukaan oleh anggota Paskibraka, dilanjutkan formasi CBP (Cinta Baca dan Prestasi) sebagai simbol semangat literasi. Setelah istirahat singkat disertai penayangan karya lomba, MC membuka acara resmi dan sambutan diberikan oleh Ketua Tim Literasi, Kepala Sekolah, serta perwakilan BI yang menekankan kolaborasi literasi dan keuangan.</p>
+                    <p>Acara berlanjut dengan penampilan dongeng, siswa SLB, dan hiburan kreatif, disusul talkshow bersama Rustam, S.Pd, Gr. tentang peningkatan minat baca lewat media kreatif. Peserta kemudian mengikuti Lomba Rangking Satu bertema literasi-keuangan. Arbayah, S.Pd., MM.Pd. mengumumkan para pemenang lomba dan acara ditutup pukul 11.15 dengan pesan inspiratif serta foto bersama.</p>
+                    <p>Acara ini berhasil menciptakan semangat literasi yang tinggi di kalangan siswa dan menunjukkan kolaborasi yang baik antara sekolah dengan institusi perbankan.</p>
+                `
+            },
+            2: {
+                title: "SMPN 14 Balikpapan Siap Gelar Event Classmeet 2025",
+                author: "Hamzah Hasyimi",
+                date: "25 Mei 2025",
+                category: "Berita",
+                image: "https://placehold.co/800x400/3a86ff/white?text=Classmeet+2025",
+                content: `
+                    <h2>SMPN 14 Balikpapan Siap Gelar Event Classmeet 2025</h2>
+                    <div class="article-meta">
+                        <span><i class="far fa-user"></i> Hamzah Hasyimi</span>
+                        <span><i class="far fa-calendar"></i> 25 Mei 2025</span>
+                        <span><i class="far fa-folder"></i> Berita</span>
+                    </div>
+                    <img src="https://placehold.co/800x400/3a86ff/white?text=Classmeet+2025" alt="Classmeet 2025" style="width: 100%; border-radius: 8px; margin: 20px 0;">
+                    <p>SMP Negeri 14 Balikpapan siap menyelenggarakan Classmeet 2025 pada awal Desember dengan rangkaian lomba seru seperti futsal, sedotan monyong, dan nyanyi berantai. Turnamen futsal antar kelas VII-IX akan digelar di lapangan baru dengan sistem gugur dan hadiah menarik.</p>
+                    <p>Lomba sedotan monyong menguji ketelitian tim dalam memindahkan air tanpa menyentuh botol, sementara nyanyi berantai menantang kekompakan siswa menyanyikan lagu daerah Kalimantan Timur secara estafet. Antusiasme siswa tinggi, latihan rutin mulai dilakukan, dan dukungan dari guru serta orang tua mengalir demi suksesnya acara.</p>
+                    <p>Diharapkan Classmeet ini mempererat kebersamaan, semangat berkompetisi, dan kecintaan pada budaya lokal. Acara ini juga menjadi wadah bagi siswa untuk menunjukkan bakat dan kreativitas mereka di luar bidang akademik.</p>
+                `
+            },
+            // Add more articles as needed
+        };
+        
+        readMoreLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const articleId = link.getAttribute('data-article');
+                const article = articles[articleId];
+                
+                if (article) {
+                    modalContent.innerHTML = article.content;
+                    modal.style.display = 'block';
+                    body.classList.add('no-scroll');
+                }
+            });
+        });
+        
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            body.classList.remove('no-scroll');
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                body.classList.remove('no-scroll');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.article-card, .member-card, .testimonial-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.article-card, .member-card, .testimonial-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check on page load
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
